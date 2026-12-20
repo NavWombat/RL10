@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RL10 — Vertical Image Stack</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: #141417;
+      color: #f4f4f5;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Centered vertical stack matching the case-study site feel */
+    .stack-wrapper {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Individual image / video card */
+    .slide-card {
+      position: relative;
+      width: 100%;
+      background-color: #121215;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .slide-card:hover {
+      border-color: rgba(244, 244, 245, 0.22);
+    }
+
+    .slide-card img,
+    .slide-card video {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Pinned dark gradient fading up to 20% of the screen */
+    .bottom-gradient {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 20vh;
+      background: linear-gradient(to top, rgba(10, 10, 13, 0.95) 0%, rgba(10, 10, 13, 0.55) 45%, rgba(10, 10, 13, 0) 100%);
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Mobile tweaks — extra bottom room */
+    @media (max-width: 640px) {
+      .stack-wrapper {
+        padding: 16px 12px 160px;
+        gap: 16px;
+      }
+
+      .slide-card {
+        border-radius: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="stack-wrapper">
+    <div class="slide-card">
+      <img src="https://raw.githubusercontent.com/NavWombat/RL10/main/RL10_BG_1.jpg" alt="RL10 Slide 01" loading="eager" />
+    </div>
+
+    <div class="slide-card">
+      <img src="https://raw.githubusercontent.com/NavWombat/RL10/main/RL10_BG_2.jpg" alt="RL10 Slide 02" loading="lazy" />
+    </div>
+
+    <div class="slide-card">
+      <img src="https://raw.githubusercontent.com/NavWombat/RL10/main/RL10_BG_3.jpg" alt="RL10 Slide 03" loading="lazy" />
+    </div>
+
+    <div class="slide-card">
+      <img src="https://raw.githubusercontent.com/NavWombat/RL10/main/RL10_BG_4.jpg" alt="RL10 Slide 04" loading="lazy" />
+    </div>
+
+    <div class="slide-card">
+      <img src="https://raw.githubusercontent.com/NavWombat/RL10/main/RL10_BG_5.jpg" alt="RL10 Slide 05" loading="lazy" />
+    </div>
+
+    <div class="slide-card">
+      <video src="https://raw.githubusercontent.com/NavWombat/RL10/main/RL10_BG_6.mp4" autoplay loop muted playsinline controls preload="metadata"></video>
+    </div>
+  </main>
+
+  <!-- Fixed bottom gradient overlay -->
+  <div class="bottom-gradient" aria-hidden="true"></div>
+
+</body>
+</html>
